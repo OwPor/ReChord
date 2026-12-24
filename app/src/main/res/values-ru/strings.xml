@@ -2364,4 +2364,9 @@
     <string name="ai_filter_clear_allowlist">Сбросить список исключений ИИ-фильтра</string>
     <string name="ai_filter_allowlist_count">Разрешено: %1$d</string>
     <string name="ai_filter_mark_not_ai">Не ИИ (Разрешить исполнителя)</string>
+    <string name="seekbar_style">Стиль полосы прогресса</string>
+    <string name="seekbar_style_subtitle">Стиль полосы прогресса стандартного проигрывателя</string>
+    <string name="seekbar_style_capsule">Капсула</string>
+    <string name="seekbar_style_bold">Жирный</string>
+    <string name="seekbar_style_classic">Классический</string>
 </resources>

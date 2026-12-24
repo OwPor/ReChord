@@ -2312,4 +2312,9 @@
     <string name="ai_filter_clear_allowlist">KI-Filter-Ausnahmen zurücksetzen</string>
     <string name="ai_filter_allowlist_count">%1$d erlaubt</string>
     <string name="ai_filter_mark_not_ai">Keine KI (Künstler erlauben)</string>
+    <string name="seekbar_style">Fortschrittsbalken-Stil</string>
+    <string name="seekbar_style_subtitle">Stil des Fortschrittsbalkens im Standard-Player</string>
+    <string name="seekbar_style_capsule">Kapsel</string>
+    <string name="seekbar_style_bold">Fett</string>
+    <string name="seekbar_style_classic">Klassisch</string>
 </resources>

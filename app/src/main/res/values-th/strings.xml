@@ -2285,4 +2285,9 @@
     <string name="ai_filter_clear_allowlist">รีเซ็ตรายการอนุญาตตัวกรอง AI</string>
     <string name="ai_filter_allowlist_count">อนุญาตแล้ว %1$d รายการ</string>
     <string name="ai_filter_mark_not_ai">ไม่ใช่ AI (อนุญาตศิลปิน)</string>
+    <string name="seekbar_style">รูปแบบแถบความคืบหน้า</string>
+    <string name="seekbar_style_subtitle">รูปแบบแถบความคืบหน้าของเครื่องเล่นค่าเริ่มต้น</string>
+    <string name="seekbar_style_capsule">แคปซูล</string>
+    <string name="seekbar_style_bold">หนา</string>
+    <string name="seekbar_style_classic">คลาสสิก</string>
 </resources>

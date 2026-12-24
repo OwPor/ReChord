@@ -2370,4 +2370,9 @@
     <string name="ai_filter_clear_allowlist">Resetuj listę dozwolonych filtra AI</string>
     <string name="ai_filter_allowlist_count">%1$d dozwolonych</string>
     <string name="ai_filter_mark_not_ai">Nie jest AI (Zezwól artyście)</string>
+    <string name="seekbar_style">Styl paska postępu</string>
+    <string name="seekbar_style_subtitle">Styl paska postępu domyślnego odtwarzacza</string>
+    <string name="seekbar_style_capsule">Kapsuła</string>
+    <string name="seekbar_style_bold">Pogrubiony</string>
+    <string name="seekbar_style_classic">Klasyczny</string>
 </resources>

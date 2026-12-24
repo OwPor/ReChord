@@ -2274,4 +2274,9 @@
     <string name="ai_filter_clear_allowlist">重設 AI 過濾白名單</string>
     <string name="ai_filter_allowlist_count">已允許 %1$d 項</string>
     <string name="ai_filter_mark_not_ai">非 AI（允許此藝人）</string>
+    <string name="seekbar_style">進度條樣式</string>
+    <string name="seekbar_style_subtitle">預設播放器進度條的樣式</string>
+    <string name="seekbar_style_capsule">膠囊</string>
+    <string name="seekbar_style_bold">粗體</string>
+    <string name="seekbar_style_classic">經典</string>
 </resources>

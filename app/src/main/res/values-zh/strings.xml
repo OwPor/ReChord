@@ -2279,4 +2279,9 @@
     <string name="ai_filter_clear_allowlist">重置 AI 过滤白名单</string>
     <string name="ai_filter_allowlist_count">已允许 %1$d 项</string>
     <string name="ai_filter_mark_not_ai">非 AI（允许此艺人）</string>
+    <string name="seekbar_style">进度条样式</string>
+    <string name="seekbar_style_subtitle">默认播放器进度条的样式</string>
+    <string name="seekbar_style_capsule">胶囊</string>
+    <string name="seekbar_style_bold">粗体</string>
+    <string name="seekbar_style_classic">经典</string>
 </resources>

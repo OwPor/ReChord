@@ -2279,4 +2279,9 @@
     <string name="ai_filter_clear_allowlist">Reset daftar izin filter AI</string>
     <string name="ai_filter_allowlist_count">%1$d diizinkan</string>
     <string name="ai_filter_mark_not_ai">Bukan AI (Izinkan artis)</string>
+    <string name="seekbar_style">Gaya bilah kemajuan</string>
+    <string name="seekbar_style_subtitle">Gaya bilah kemajuan pemutar Default</string>
+    <string name="seekbar_style_capsule">Kapsul</string>
+    <string name="seekbar_style_bold">Tebal</string>
+    <string name="seekbar_style_classic">Klasik</string>
 </resources>

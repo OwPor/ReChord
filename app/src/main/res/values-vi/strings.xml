@@ -2219,4 +2219,9 @@
     <string name="ai_filter_clear_allowlist">Đặt lại danh sách cho phép bộ lọc AI</string>
     <string name="ai_filter_allowlist_count">Đã cho phép %1$d</string>
     <string name="ai_filter_mark_not_ai">Không phải AI (Cho phép nghệ sĩ)</string>
+    <string name="seekbar_style">Kiểu thanh tiến trình</string>
+    <string name="seekbar_style_subtitle">Kiểu thanh tiến trình của trình phát mặc định</string>
+    <string name="seekbar_style_capsule">Viên nang</string>
+    <string name="seekbar_style_bold">Đậm</string>
+    <string name="seekbar_style_classic">Cổ điển</string>
 </resources>

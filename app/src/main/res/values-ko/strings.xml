@@ -2159,4 +2159,9 @@
     <string name="ai_filter_clear_allowlist">Reset AI filter allowlist</string>
     <string name="ai_filter_allowlist_count">%1$d allowed</string>
     <string name="ai_filter_mark_not_ai">Not AI (Allow artist)</string>
+    <string name="seekbar_style">진행 막대 스타일</string>
+    <string name="seekbar_style_subtitle">기본 플레이어 진행 막대 스타일</string>
+    <string name="seekbar_style_capsule">캡슐</string>
+    <string name="seekbar_style_bold">볼드</string>
+    <string name="seekbar_style_classic">클래식</string>
 </resources>

@@ -2313,4 +2313,9 @@
     <string name="ai_filter_clear_allowlist">Réinitialiser la liste d\'exceptions IA</string>
     <string name="ai_filter_allowlist_count">%1$d autorisés</string>
     <string name="ai_filter_mark_not_ai">Pas de l\'IA (Autoriser l\'artiste)</string>
+    <string name="seekbar_style">Style de la barre de progression</string>
+    <string name="seekbar_style_subtitle">Style de la barre de progression du lecteur par défaut</string>
+    <string name="seekbar_style_capsule">Capsule</string>
+    <string name="seekbar_style_bold">Gras</string>
+    <string name="seekbar_style_classic">Classique</string>
 </resources>

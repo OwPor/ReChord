@@ -2251,4 +2251,9 @@
     <string name="ai_filter_clear_allowlist">Reimposta eccezioni filtro IA</string>
     <string name="ai_filter_allowlist_count">%1$d consentiti</string>
     <string name="ai_filter_mark_not_ai">Non è IA (Consenti artista)</string>
+    <string name="seekbar_style">Stile della barra di avanzamento</string>
+    <string name="seekbar_style_subtitle">Stile della barra di avanzamento del lettore predefinito</string>
+    <string name="seekbar_style_capsule">Capsula</string>
+    <string name="seekbar_style_bold">Grassetto</string>
+    <string name="seekbar_style_classic">Classico</string>
 </resources>

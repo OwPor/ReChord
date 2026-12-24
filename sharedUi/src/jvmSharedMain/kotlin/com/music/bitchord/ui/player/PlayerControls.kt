@@ -237,6 +237,7 @@ internal fun PlayerScrubber(
     val mixBlend = PlayerSettings.smartMixBlend.collectAsStateWithLifecycle()
     val reduceAnimation by PlayerSettings.reduceAnimation.collectAsStateWithLifecycle()
     val showTotalDuration by PlayerSettings.showTotalDuration.collectAsStateWithLifecycle()
+    val seekbarStyle by PlayerSettings.seekbarStyle.collectAsStateWithLifecycle()
     val totalDuration = durationMs.takeIf { it > 0L }
     // One clock for the bar and the "Mixing" label, so they breathe on the same beat.
     val mixPulse = rememberMixPulse({ mixBlend.value }, enabled = !reduceAnimation)
@@ -249,6 +250,7 @@ internal fun PlayerScrubber(
             mixing = mixing,
             mixPulse = mixPulse,
             transitionWindow = transitionWindow,
+            style = seekbarStyle,
         )
         Box(
             modifier = Modifier

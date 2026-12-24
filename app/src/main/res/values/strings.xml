@@ -2197,4 +2197,9 @@
     <string name="ai_filter_clear_allowlist">Reset AI filter allowlist</string>
     <string name="ai_filter_allowlist_count">%1$d allowed</string>
     <string name="ai_filter_mark_not_ai">Not AI (Allow artist)</string>
+    <string name="seekbar_style">Progress bar style</string>
+    <string name="seekbar_style_subtitle">Style of the Default player progress bar</string>
+    <string name="seekbar_style_capsule">Capsule</string>
+    <string name="seekbar_style_bold">Bold</string>
+    <string name="seekbar_style_classic">Classic</string>
 </resources>

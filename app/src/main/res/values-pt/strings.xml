@@ -2317,4 +2317,9 @@
     <string name="ai_filter_clear_allowlist">Redefinir lista de permissões de IA</string>
     <string name="ai_filter_allowlist_count">%1$d permitidos</string>
     <string name="ai_filter_mark_not_ai">Não é IA (Permitir artista)</string>
+    <string name="seekbar_style">Estilo da barra de progresso</string>
+    <string name="seekbar_style_subtitle">Estilo da barra de progresso do reprodutor padrão</string>
+    <string name="seekbar_style_capsule">Cápsula</string>
+    <string name="seekbar_style_bold">Negrito</string>
+    <string name="seekbar_style_classic">Clássico</string>
 </resources>

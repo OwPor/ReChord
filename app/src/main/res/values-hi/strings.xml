@@ -2312,4 +2312,9 @@
     <string name="ai_filter_clear_allowlist">AI फ़िल्टर अनुमति सूची रीसेट करें</string>
     <string name="ai_filter_allowlist_count">%1$d अनुमत</string>
     <string name="ai_filter_mark_not_ai">AI नहीं है (कलाकार को अनुमति दें)</string>
+    <string name="seekbar_style">प्रगति बार शैली</string>
+    <string name="seekbar_style_subtitle">डिफ़ॉल्ट प्लेयर प्रगति बार की शैली</string>
+    <string name="seekbar_style_capsule">कैप्सूल</string>
+    <string name="seekbar_style_bold">बोल्ड</string>
+    <string name="seekbar_style_classic">क्लासिक</string>
 </resources>

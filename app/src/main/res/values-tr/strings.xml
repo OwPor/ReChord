@@ -2269,4 +2269,9 @@
     <string name="ai_filter_clear_allowlist">Yapay zeka filtresi izin listesini sıfırla</string>
     <string name="ai_filter_allowlist_count">%1$d izinli</string>
     <string name="ai_filter_mark_not_ai">Yapay zeka değil (Sanatçıya izin ver)</string>
+    <string name="seekbar_style">İlerleme çubuğu stili</string>
+    <string name="seekbar_style_subtitle">Varsayılan oynatıcı ilerleme çubuğu stili</string>
+    <string name="seekbar_style_capsule">Kapsül</string>
+    <string name="seekbar_style_bold">Kalın</string>
+    <string name="seekbar_style_classic">Klasik</string>
 </resources>
