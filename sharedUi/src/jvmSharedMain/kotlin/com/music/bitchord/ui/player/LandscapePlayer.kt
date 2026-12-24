@@ -781,15 +781,15 @@ internal fun LandscapeMainPane(
             }
         }
         scrubber()
+        if (nerdStats != null) {
+            Spacer(Modifier.height(if (compact) 2.dp else 4.dp))
+            nerdStats()
+        }
         Spacer(Modifier.height(if (compact) 0.dp else 8.dp))
         transport()
         if (volume != null) {
             Spacer(Modifier.height(if (compact) 0.dp else 12.dp))
             volume()
-        }
-        if (nerdStats != null) {
-            Spacer(Modifier.height(if (compact) 4.dp else 10.dp))
-            nerdStats()
         }
     }
 }

@@ -471,9 +471,13 @@ internal fun NerdAndAutomixStats(
     ) {
         val stats = matchingStats?.describe()
         if (stats != null || reserveSpace) {
+            val slotHeight = with(LocalDensity.current) {
+                nerdStyle.lineHeight.takeIf { it.isSp }?.toDp() ?: 16.dp
+            }
             Text(
                 text = stats.orEmpty(),
-                modifier = if (stats == null) Modifier.clearAndSetSemantics {} else Modifier,
+                modifier = (if (stats == null) Modifier.clearAndSetSemantics {} else Modifier)
+                    .then(if (reserveSpace) Modifier.height(slotHeight) else Modifier),
                 style = nerdStyle,
                 color = Color.White.copy(alpha = 0.65f),
                 maxLines = 1,
