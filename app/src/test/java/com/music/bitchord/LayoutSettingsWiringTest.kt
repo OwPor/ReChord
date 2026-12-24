@@ -4,6 +4,7 @@ import android.content.SharedPreferences
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.data.settings.NowPlayingLayout
 import com.music.bitchord.data.settings.PlayerTheme
+import com.music.bitchord.data.settings.SeekbarStyle
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -41,6 +42,33 @@ class LayoutSettingsWiringTest {
             override fun apply() {
                 map.putAll(pending)
             }
+        }
+    }
+
+    @Test
+    fun `seekbar style applies and persists with the default layout settings`() {
+        val prefsField = AppSettings::class.java.getDeclaredField("prefs").apply { isAccessible = true }
+        val previousPrefs = runCatching { prefsField.get(AppSettings) }.getOrNull()
+        val previousStyle = AppSettings.seekbarStyle.value
+        val prefs = MemoryPrefs()
+        try {
+            prefsField.set(AppSettings, prefs)
+            AppSettings.applyNowPlayingLayoutSettings(
+                layout = NowPlayingLayout.DEFAULT,
+                defaultHideVolume = false,
+                vinylHideVolume = false,
+                posterHideVolume = false,
+                fullBleed = true,
+                theme = PlayerTheme.DEFAULT,
+                coverOverCellular = false,
+                canvasAutoHide = false,
+                seekbarStyle = SeekbarStyle.CLASSIC,
+            )
+            assertTrue(AppSettings.seekbarStyle.value == SeekbarStyle.CLASSIC)
+            assertTrue(prefs.getString("seekbar_style", null) == "CLASSIC")
+        } finally {
+            if (previousPrefs != null) prefsField.set(AppSettings, previousPrefs)
+            AppSettings.seekbarStyle.value = previousStyle
         }
     }
 
