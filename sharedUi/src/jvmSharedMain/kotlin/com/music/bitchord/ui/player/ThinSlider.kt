@@ -210,10 +210,8 @@ fun ThinSlider(
                     // — a drag one plus a tap one — meant taps never landed: the drag
                     // detector took the pointer and a tap has no drag to report.
                     val inset = if (style == SeekbarStyle.CLASSIC) 8.dp.toPx() else 0f
-                    fun fractionFor(x: Float): Float {
-                        val span = size.width - inset * 2f
-                        return if (span <= 0f) 0f else ((x - inset) / span).coerceIn(0f, 1f)
-                    }
+                    fun fractionFor(x: Float): Float =
+                        seekbarFractionForX(x, size.width.toFloat(), inset)
                     awaitEachGesture {
                         val down = awaitFirstDown(requireUnconsumed = false)
                         dragging = true
@@ -387,6 +385,12 @@ internal fun seekbarTrackHeight(
 internal fun seekbarThumbRadius(style: SeekbarStyle, dragging: Boolean): Dp = when (style) {
     SeekbarStyle.CLASSIC -> if (dragging) 8.dp else 6.dp
     SeekbarStyle.CAPSULE, SeekbarStyle.BOLD -> 0.dp
+}
+
+/** Maps a horizontal touch coordinate to progress, accounting for the Classic thumb inset. */
+internal fun seekbarFractionForX(x: Float, width: Float, inset: Float): Float {
+    val span = width - inset * 2f
+    return if (span <= 0f) 0f else ((x - inset) / span).coerceIn(0f, 1f)
 }
 
 /** Share of the Automix window each feathered end takes, before the limits below. */

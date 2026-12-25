@@ -474,7 +474,10 @@ internal fun NerdAndAutomixStats(
         val stats = matchingStats?.describe()
         if (stats != null || reserveSpace) {
             val slotHeight = with(LocalDensity.current) {
-                nerdStyle.lineHeight.takeIf { it.isSp }?.toDp() ?: 16.dp
+                nerdStatsSlotHeightDp(
+                    lineHeightSp = nerdStyle.lineHeight.takeIf { it.isSp }?.value ?: 0f,
+                    fontScale = fontScale,
+                )
             }
             Text(
                 text = stats.orEmpty(),
@@ -1994,6 +1997,10 @@ internal fun formatTime(ms: Long): String {
     val seconds = TimeUnit.MILLISECONDS.toSeconds(ms) % 60
     return "%d:%02d".format(Locale.ROOT, minutes, seconds)
 }
+
+/** Fixed height of the stats line so the deck layout stays stable when stats arrive. */
+internal fun nerdStatsSlotHeightDp(lineHeightSp: Float, fontScale: Float): Dp =
+    if (lineHeightSp > 0f) (lineHeightSp * fontScale).dp else 16.dp
 
 /**
  * The gap between the two timestamps under the seek bar: just the "Lossless"
