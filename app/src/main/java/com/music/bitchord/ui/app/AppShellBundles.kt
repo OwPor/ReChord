@@ -622,9 +622,12 @@ internal fun AppShellLifecycleEffects(
     val livePageKeys = navigator.entries.map { AppDestination.Route(it).key } +
         detailStack.map { AppDestination.Release(it.browseId).key }
     LaunchedEffect(livePageKeys) {
-        val gone = shell.pageKeysSeen.filter { it !in livePageKeys }
+        val live = livePageKeys.toSet()
+        val gone = shell.pageKeysSeen.filter { it !in live }
         gone.forEach(shell.pageStates::removeState)
         shell.pageKeysSeen.removeAll(gone.toSet())
+        shell.artistShelfGridStates.keys.retainAll(live)
+        shell.artistShelfListStates.keys.retainAll(live)
     }
     LaunchedEffect(shell.yearStoryOpen) {
         if (shell.yearStoryOpen) controller?.pause()
