@@ -452,6 +452,10 @@ internal fun AppShellLifecycleEffects(
     LaunchedEffect(shell.selectedTab) {
         if (shell.selectedTab == TAB_LOCAL) viewModel.refreshLocalLibraryIfConfigured()
     }
+    val searchScrollReset by viewModel.searchScrollReset.collectAsStateWithLifecycle()
+    LaunchedEffect(searchScrollReset) {
+        if (searchScrollReset > 0) shell.searchListState.requestScrollToItem(0)
+    }
     LaunchedEffect(appForeground) {
         if (appForeground) viewModel.refreshTopPicksIfStale()
     }

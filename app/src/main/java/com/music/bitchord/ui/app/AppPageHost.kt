@@ -1019,7 +1019,6 @@ private fun SearchTabContent(
     val typeaheadResults by viewModel.typeaheadResults.collectAsStateWithLifecycle()
     val addonHistory by viewModel.addonSearchHistory.collectAsStateWithLifecycle()
     val searchLoadingMore by viewModel.searchLoadingMore.collectAsStateWithLifecycle()
-    val searchScrollReset by viewModel.searchScrollReset.collectAsStateWithLifecycle()
     val addonCeiling = AppSettings.ceilingFor(
         wifi = AppSettings.audioQualityWifi.collectAsStateWithLifecycle().value,
         cellular = AppSettings.audioQualityCellular.collectAsStateWithLifecycle().value,
@@ -1038,7 +1037,6 @@ private fun SearchTabContent(
         loadingMore = searchLoadingMore,
         onLoadMore = viewModel::loadMoreSearchResults,
         listState = shell.searchListState,
-        scrollResetTrigger = searchScrollReset,
         focusRequested = shell.searchFocusRequested,
         onFocusHandled = { shell.searchFocusRequested = false },
         onSongClick = { songs, index ->
