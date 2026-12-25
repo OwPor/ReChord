@@ -1260,7 +1260,10 @@ private fun LibraryTabContent(
             }
         },
         onImportSpotifyPlaylist = { shell.showSpotifyImportDialog = true },
-        onShowAll = { shelf -> navigator.push(AppRoute.LibraryShowAll(shelf)) },
+        onShowAll = { shelf ->
+            navigator.push(AppRoute.LibraryShowAll(shelf))
+            shell.libraryShowAllGridState.requestScrollToItem(0)
+        },
         replay = {
             LibraryReplayEntry(
                 cards = replayCards,
