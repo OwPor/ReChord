@@ -27,12 +27,11 @@ class TvSettingsPinTest {
 
         val rawStored = fakePrefs.getString("tv_profile_pin_$profileId", null)
         assertTrue("Stored value should not be null", rawStored != null)
-        val stored = rawStored!!
         // Ensure plaintext PIN is never stored directly
-        assertNotEquals("Plaintext PIN must not be stored verbatim", plainPin, stored)
+        assertFalse("Raw PIN must not appear in stored preference", rawStored!!.contains(plainPin))
         // Verify format pbkdf2_sha256:<iterations>:<saltHex>:<hashHex>
-        assertTrue("Stored value must start with pbkdf2_sha256 prefix", stored.startsWith("pbkdf2_sha256:"))
-        val parts = stored.split(':')
+        assertTrue("Stored value must start with pbkdf2_sha256 prefix", rawStored.startsWith("pbkdf2_sha256:"))
+        val parts = rawStored.split(':')
         assertEquals("Stored hash should have 4 colon-separated parts", 4, parts.size)
         assertEquals("Algorithm prefix", "pbkdf2_sha256", parts[0])
         assertEquals("Iterations", "120000", parts[1])
@@ -125,7 +124,7 @@ class TvSettingsPinTest {
 
         val upgraded = fakePrefs.getString("tv_profile_pin_$profileId", null)!!
         assertTrue("Legacy PIN must be migrated to PBKDF2 hash", upgraded.startsWith("pbkdf2_sha256:"))
-        assertNotEquals("Legacy plaintext PIN must not remain verbatim", plainPin, upgraded)
+        assertFalse("Plaintext must no longer be present", upgraded.contains(plainPin))
 
         // Subsequent verification works with the newly upgraded hash
         assertTrue(TvSettings.verifyProfilePin(profileId, plainPin))
