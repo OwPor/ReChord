@@ -23,6 +23,7 @@ import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
@@ -246,8 +247,8 @@ fun ThinSlider(
             val trackPx = trackHeight.toPx()
             val trackCenterY = size.height / 2f
             val trackTop = trackCenterY - trackPx / 2f
+            val inset = if (style == SeekbarStyle.CLASSIC) 8.dp.toPx() else 0f
             val thumbRadius = seekbarThumbRadius(style, dragging).toPx()
-            val inset = if (style == SeekbarStyle.CLASSIC) thumbRadius else 0f
             val trackWidth = (size.width - inset * 2f).coerceAtLeast(0f)
             val radius = CornerRadius(trackPx / 2f)
             drawRoundRect(
@@ -349,7 +350,17 @@ fun ThinSlider(
             exit = fadeOut(tween(durationMillis = MORPH_MS, easing = FastOutSlowInEasing)),
         ) {
             // Outside the dodge, so in plain white rather than its grey ink.
-            MixSheen(height = trackHeight, color = if (vibrant) Color.White.copy(alpha = 0.92f) else activeTint)
+            Box(
+                modifier = Modifier.fillMaxWidth().then(
+                    if (style == SeekbarStyle.CLASSIC) {
+                        Modifier.padding(horizontal = 8.dp)
+                    } else {
+                        Modifier
+                    },
+                ),
+            ) {
+                MixSheen(height = trackHeight, color = if (vibrant) Color.White.copy(alpha = 0.92f) else activeTint)
+            }
         }
     }
 }
