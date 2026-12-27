@@ -1446,7 +1446,7 @@ class SourcesTest {
         val worse = FakeSource("Ricky's Addon", answerAfterMs = 5, format = StreamFormat("mp3", kbps = 128))
         val better = FakeSource("JioSaavn", answerAfterMs = 5, format = StreamFormat("mp4", kbps = 320))
         val (source, stream) = SourceResolver.bestAcross(
-            listOf(worse, better), raceTarget(), StreamRequest.Lossless,
+            listOf(worse, better), raceTarget(), StreamRequest.Lossless, waitForAll = true,
         )!!
         assertEquals("JioSaavn", source.displayName)
         assertEquals(320, stream.format.kbps)
