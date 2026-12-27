@@ -134,6 +134,7 @@ import com.music.bitchord.data.NerdStats
 import com.music.bitchord.data.listentogether.PartyMember
 import com.music.bitchord.data.settings.TrackAnalysisState
 import com.music.bitchord.data.settings.AudioQuality
+import com.music.bitchord.data.settings.SeekbarStyle
 import com.music.bitchord.data.model.Song
 import java.util.Locale
 import java.util.concurrent.TimeUnit
@@ -227,6 +228,8 @@ internal fun PlayerScrubber(
     transitionWindow: ClosedFloatingPointRange<Float>?,
     onScrub: (Float) -> Unit,
     onScrubFinished: () -> Unit,
+    /** Overrides the saved seekbar style, so a layout preview shows the pending choice. */
+    previewSeekbarStyle: SeekbarStyle? = null,
     centerLabel: @Composable BoxScope.() -> Unit = {},
 ) {
     val shown = shown()
@@ -237,7 +240,8 @@ internal fun PlayerScrubber(
     val mixBlend = PlayerSettings.smartMixBlend.collectAsStateWithLifecycle()
     val reduceAnimation by PlayerSettings.reduceAnimation.collectAsStateWithLifecycle()
     val showTotalDuration by PlayerSettings.showTotalDuration.collectAsStateWithLifecycle()
-    val seekbarStyle by PlayerSettings.seekbarStyle.collectAsStateWithLifecycle()
+    val savedSeekbarStyle by PlayerSettings.seekbarStyle.collectAsStateWithLifecycle()
+    val seekbarStyle = previewSeekbarStyle ?: savedSeekbarStyle
     val totalDuration = durationMs.takeIf { it > 0L }
     // One clock for the bar and the "Mixing" label, so they breathe on the same beat.
     val mixPulse = rememberMixPulse({ mixBlend.value }, enabled = !reduceAnimation)

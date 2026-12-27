@@ -53,6 +53,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import com.music.bitchord.data.settings.PlayerTheme
 import com.music.bitchord.data.settings.NowPlayingLayout
+import com.music.bitchord.data.settings.SeekbarStyle
 import com.music.bitchord.sharedui.resources.*
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
@@ -93,6 +94,7 @@ fun NowPlayingLayoutPicker(
     defaultArtworkFullBleed: Boolean? = null,
     defaultArtworkNativeAspect: Boolean? = null,
     defaultPlayerTheme: PlayerTheme? = null,
+    defaultSeekbarStyle: SeekbarStyle? = null,
     availableHeight: androidx.compose.ui.unit.Dp? = null,
 ) {
     val layouts = NowPlayingLayout.entries
@@ -165,6 +167,7 @@ fun NowPlayingLayoutPicker(
                                 fullBleed = defaultArtworkFullBleed,
                                 nativeAspect = defaultArtworkNativeAspect,
                                 playerTheme = defaultPlayerTheme,
+                                seekbarStyle = defaultSeekbarStyle,
                                 modifier = Modifier.fillMaxSize(),
                                 landscape = true,
                                 highlighted = pages.currentPage == page,
@@ -232,6 +235,7 @@ fun NowPlayingLayoutPicker(
                                     fullBleed = defaultArtworkFullBleed,
                                     nativeAspect = defaultArtworkNativeAspect,
                                     playerTheme = defaultPlayerTheme,
+                                    seekbarStyle = defaultSeekbarStyle,
                                     modifier = Modifier.fillMaxSize(),
                                     landscape = true,
                                     highlighted = pages.currentPage == page,
@@ -291,6 +295,7 @@ fun NowPlayingLayoutPicker(
                             fullBleed = defaultArtworkFullBleed,
                             nativeAspect = defaultArtworkNativeAspect,
                             playerTheme = defaultPlayerTheme,
+                            seekbarStyle = defaultSeekbarStyle,
                             modifier = Modifier.fillMaxWidth().height(cardHeight),
                             highlighted = pages.currentPage == page,
                         )
@@ -326,6 +331,7 @@ private val LANDSCAPE_PREVIEW_RATIO = STAGE_LONG_SIDE / STAGE_SHORT_SIDE
 private fun LayoutPreview(
     layout: NowPlayingLayout, artwork: Any?, artworkAccent: Color?, hideVolume: Boolean?,
     fullBleed: Boolean?, nativeAspect: Boolean?, playerTheme: PlayerTheme?, modifier: Modifier,
+    seekbarStyle: SeekbarStyle? = null,
     landscape: Boolean = false, highlighted: Boolean = false,
 ) {
     val savedHideVolume by PlayerSettings.hideVolumeBarFor(layout).collectAsStateWithLifecycle()
@@ -367,6 +373,7 @@ private fun LayoutPreview(
                         previewFullBleedArtwork = fullBleed,
                         previewNativeAspectArtwork = nativeAspect,
                         previewPlayerTheme = playerTheme,
+                        previewSeekbarStyle = seekbarStyle,
                     )
                 } else androidx.compose.runtime.CompositionLocalProvider(LocalPlayerAccent provides palette) {
                     AlternateNowPlaying(

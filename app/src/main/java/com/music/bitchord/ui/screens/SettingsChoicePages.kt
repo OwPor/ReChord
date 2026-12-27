@@ -890,6 +890,7 @@ private fun androidx.compose.foundation.layout.ColumnScope.NowPlayingLayoutChoic
         defaultArtworkFullBleed = fullBleed,
         defaultArtworkNativeAspect = nativeAspect,
         defaultPlayerTheme = theme,
+        defaultSeekbarStyle = seekbarStyle,
         availableHeight = windowHeight,
         options = { skin ->
             Column(Modifier.fillMaxWidth()) {

@@ -331,6 +331,7 @@ private fun PlayerLayoutPickerDialog(
                 },
                 onDismiss = onDismiss,
                 artwork = artwork,
+                defaultSeekbarStyle = AppSettings.seekbarStyle.value,
                 availableHeight = dialogMaxHeight,
             )
         }

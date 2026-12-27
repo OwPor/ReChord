@@ -174,6 +174,7 @@ import com.music.bitchord.data.settings.LastPlayerScreen
 import com.music.bitchord.data.settings.LyricsStyle
 import com.music.bitchord.data.settings.NowPlayingLayout
 import com.music.bitchord.data.settings.PlayerTheme
+import com.music.bitchord.data.settings.SeekbarStyle
 import com.music.bitchord.data.model.LikeStatus
 import com.music.bitchord.data.model.PlaybackSourceType
 import com.music.bitchord.data.model.playerArtPx
@@ -1198,6 +1199,7 @@ fun NowPlayingScreen(
     previewFullBleedArtwork: Boolean? = null,
     previewNativeAspectArtwork: Boolean? = null,
     previewPlayerTheme: PlayerTheme? = null,
+    previewSeekbarStyle: SeekbarStyle? = null,
     wantsPlayback: Boolean = isPlaying,
 ) {
     NowPlayingScreenBody(
@@ -1279,6 +1281,7 @@ fun NowPlayingScreen(
             previewFullBleedArtwork = previewFullBleedArtwork,
             previewNativeAspectArtwork = previewNativeAspectArtwork,
             previewPlayerTheme = previewPlayerTheme,
+            previewSeekbarStyle = previewSeekbarStyle,
             wantsPlayback = wantsPlayback,
         ),
     )
@@ -1362,6 +1365,7 @@ private class NowPlayingArgs(
     val previewFullBleedArtwork: Boolean?,
     val previewNativeAspectArtwork: Boolean?,
     val previewPlayerTheme: PlayerTheme?,
+    val previewSeekbarStyle: SeekbarStyle?,
     val wantsPlayback: Boolean,
 )
 
@@ -3183,6 +3187,7 @@ private fun NowPlayingScreenBody(args: NowPlayingArgs): Unit = with(args) {
                                 ?.let { it.start..it.end },
                             onScrub = onScrub,
                             onScrubFinished = onScrubFinished,
+                            previewSeekbarStyle = previewSeekbarStyle,
                         ) {
                             PlaybackQualityLabel(
                                 song = song,
@@ -3632,6 +3637,7 @@ private fun NowPlayingScreenBody(args: NowPlayingArgs): Unit = with(args) {
                                         ?.let { it.start..it.end },
                                     onScrub = onScrub,
                                     onScrubFinished = onScrubFinished,
+                                    previewSeekbarStyle = previewSeekbarStyle,
                                 ) {
                                     PlaybackQualityLabel(
                                         song = song,
@@ -5552,6 +5558,7 @@ private fun NowPlayingScreenBody(args: NowPlayingArgs): Unit = with(args) {
                             ?.let { it.start..it.end },
                         onScrub = onScrub,
                         onScrubFinished = onScrubFinished,
+                        previewSeekbarStyle = previewSeekbarStyle,
                     ) {
                         PlaybackQualityLabel(
                             song = song,
